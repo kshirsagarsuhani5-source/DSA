@@ -1,37 +1,40 @@
-class Solution(object):
-    def myAtoi(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
-        s = s.lstrip()
-        
-        if not s:
-            return 0
-        
+class Solution:
+    def myAtoi(self, s: str) -> int:
+        i = 0
+        n = len(s)
+
+        # Step 1: Skip leading spaces
+        while i < n and s[i] == ' ':
+            i += 1
+
+        # Step 2: Check sign
         sign = 1
-        index = 0
-        result = 0
-        
-        if s[index] == '-':
+
+        if i < n and s[i] == '-':
             sign = -1
-            index += 1
-        elif s[index] == '+':
-            index += 1
-        
-        while index < len(s) and s[index].isdigit():
-            result = result * 10 + int(s[index])
-            index += 1
-        
-        result *= sign
-        
+            i += 1
+        elif i < n and s[i] == '+':
+            sign = 1
+            i += 1
+
+        # Step 3: Read digits
+        num = 0
+
+        while i < n and s[i].isdigit():
+            digit = int(s[i])
+            num = num * 10 + digit
+            i += 1
+
+        # Step 4: Apply sign
+        num = num * sign
+
+        # Step 5: Clamp to 32-bit integer range
         INT_MIN = -2**31
         INT_MAX = 2**31 - 1
-        
-        if result < INT_MIN:
+
+        if num < INT_MIN:
             return INT_MIN
-        
-        if result > INT_MAX:
+        elif num > INT_MAX:
             return INT_MAX
-        
-        return result
+
+        return num
