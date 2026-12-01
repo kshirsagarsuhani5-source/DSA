@@ -1,33 +1,33 @@
-class Solution(object):
-    def divide(self, dividend, divisor):
-        """
-        :type dividend: int
-        :type divisor: int
-        :rtype: int
-        """
-        INT_MAX = 2147483647
-        INT_MIN = -2147483648
-        
+class Solution:
+    def divide(self, dividend: int, divisor: int) -> int:
+        INT_MIN = -2**31
+        INT_MAX = 2**31 - 1
+
         if dividend == INT_MIN and divisor == -1:
             return INT_MAX
-        
-        sign = -1 if (dividend < 0) ^ (divisor < 0) else 1
-        
+
+        sign = 1
+
+        if (dividend < 0) != (divisor < 0):
+            sign = -1
+
         dividend = abs(dividend)
         divisor = abs(divisor)
-        
-        result = 0
-        
+
+        quotient = 0
+
         while dividend >= divisor:
             temp = divisor
             multiple = 1
-            
-            while dividend >= (temp << 1):
-                temp <<= 1
-                multiple <<= 1
-            
+
+            while (temp << 1) <= dividend:
+                temp = temp << 1
+                multiple = multiple << 1
+
             dividend -= temp
-            result += multiple
-        
-        return sign * result
-        
+            quotient += multiple
+
+        if sign == -1:
+            quotient = -quotient
+
+        return quotient
